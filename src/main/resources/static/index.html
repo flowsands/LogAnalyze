@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日志解析工具</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📋 日志解析工具</h1>
+            <p class="subtitle">支持 ZIP/TAR.GZ 压缩日志文件的智能分析 | GaussDB集群版</p>
+        </header>
+
+        <section class="control-panel">
+            <h2>📁 文件操作</h2>
+
+            <div class="form-group">
+                <label for="fileInput">选择压缩文件：</label>
+                <div class="file-upload-area">
+                    <input type="file" id="fileInput" accept=".zip,.tar.gz,.tgz" onchange="handleFileSelect(this)">
+                    <label for="fileInput" class="file-label">
+                        <span id="fileLabel">👆 点击选择文件或拖拽到此处</span>
+                    </label>
+                </div>
+                <div id="fileInfo" class="file-info"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="targetDir">解压目录（可选）：</label>
+                <div class="input-group">
+                    <input type="text" id="targetDir" placeholder="留空则使用默认临时目录">
+                    <div class="dir-shortcuts">
+                        <button type="button" onclick="setDirectory('desktop')" class="btn btn-small btn-primary">桌面</button>
+                        <button type="button" onclick="setDirectory('downloads')" class="btn btn-small btn-primary">下载</button>
+                        <button type="button" onclick="setDirectory('documents')" class="btn btn-small btn-primary">文档</button>
+                        <button type="button" onclick="setDirectory('default')" class="btn btn-small btn-success">默认</button>
+                    </div>
+                </div>
+                <small style="color: #718096; margin-top: 5px; display: block;">💡 提示：可手动输入路径或点击上方快捷按钮选择常用目录</small>
+            </div>
+
+            <button onclick="uploadAndDecompress()" class="btn btn-success btn-large">🔓 上传并解压文件</button>
+
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+                <button onclick="resetAll()" class="btn btn-warning" style="flex: 1;">🔄 重置状态</button>
+                <button onclick="cleanupFiles()" class="btn btn-danger" style="flex: 1;">🗑️ 清理临时文件</button>
+            </div>
+
+            <div id="decompressStatus" class="status-message"></div>
+        </section>
+
+        <section class="control-panel">
+            <h2>🔍 分析配置</h2>
+
+            <div class="filter-row">
+                <div class="form-group">
+                    <label for="startTime">开始时间：</label>
+                    <input type="datetime-local" id="startTime" value="2024-01-14T00:00">
+                </div>
+
+                <div class="form-group">
+                    <label for="endTime">结束时间：</label>
+                    <input type="datetime-local" id="endTime" value="2024-01-16T23:59">
+                </div>
+
+                <div class="form-group">
+                    <label for="maxRows">最大显示行数：</label>
+                    <input type="number" id="maxRows" value="100" min="1" max="10000">
+                </div>
+            </div>
+
+            <button onclick="analyzeLogs()" class="btn btn-info btn-large">🔍 开始分析</button>
+        </section>
+
+        <section class="results-section">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('timeline')">⏱️ Action 时间轴</button>
+                <button class="tab-btn" onclick="switchTab('processFailed')">❌ Process Failed</button>
+                <button class="tab-btn" onclick="switchTab('agentErrors')">🔴 Agent Errors</button>
+                <button class="tab-btn" onclick="switchTab('gaussdbFatal')">💥 GaussDB Fatal/Panic</button>
+            </div>
+
+            <!-- 时间轴标签页 -->
+            <div id="timeline-tab" class="tab-content active">
+                <h3>Action 时间轴（红色表示未完成的 action）</h3>
+                <div id="timelineContainer" class="timeline-container"></div>
+            </div>
+
+            <!-- Process Failed 标签页 -->
+            <div id="processFailed-tab" class="tab-content">
+                <h3>Process Failed 日志</h3>
+                <div id="processFailedContainer" class="log-container"></div>
+            </div>
+
+            <!-- Agent Errors 标签页 -->
+            <div id="agentErrors-tab" class="tab-content">
+                <h3>Roach Agent ERROR 日志</h3>
+                <div id="agentErrorsContainer" class="log-container"></div>
+            </div>
+
+            <!-- GaussDB Fatal/Panic 标签页 -->
+            <div id="gaussdbFatal-tab" class="tab-content">
+                <h3>GaussDB FATAL/PANIC 日志（已去重）</h3>
+                <div id="gaussdbFatalContainer" class="log-container"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

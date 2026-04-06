@@ -1,0 +1,101 @@
+# ============================================
+# IDE and Editor
+# ============================================
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# ============================================
+# Build Output
+# ============================================
+target/
+build/
+out/
+dist/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# ============================================
+# Logs and Temporary Files
+# ============================================
+logs/
+*.log
+log/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+
+# ============================================
+# Test Data
+# ============================================
+test_logs/
+test_data/
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+
+# ============================================
+# Operating System
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ============================================
+# Maven
+# ============================================
+.m2/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ============================================
+# Spring Boot
+# ============================================
+spring-boot-devtools.properties
+
+# ============================================
+# Package Files
+# ============================================
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ============================================
+# Virtual Machine Crash Logs
+# ============================================
+hs_err_pid*
+replay_pid*
+
+# ============================================
+# Application Specific
+# ============================================
+# Keep the test data generators but ignore generated files
+!generate_test_*.ps1
